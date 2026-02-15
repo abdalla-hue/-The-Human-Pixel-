@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بصمة أمل | عبدالله ومحمد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="dark-toggle" onclick="toggleDarkMode()">🌓</div>
+
+    <main class="main-wrapper">
+        <section id="hero" class="active">
+            <div class="card">
+                <div class="main-icon">🌱</div>
+                <h1>بصمة أمل</h1>
+                <p>إعداد وتطوير المبدعين:<br><b>عبدالله أحمد عبدالله & محمد عبدالباسط عبدالمجيد</b></p>
+                
+                <div id="qr-box">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://hope-print-2026.com" alt="QR Code">
+                    <p class="small-text">شارك المنصة مع أصدقائك 📱</p>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="userName" placeholder="أدخل اسمك الثلاثي للمشاركة">
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-primary" onclick="startApp()">بدء التجربة</button>
+                    <button class="btn-outline" onclick="toggleCredits()">فريق العمل ✨</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz">
+            <div class="sticky-header">
+                <div class="progress-bar"><div id="progress-fill"></div></div>
+                <h3 id="q-status">الموقف 1 من 15</h3>
+            </div>
+            <div class="card">
+                <h2 id="q-text">جاري التحميل...</h2>
+                <div id="options" class="options-grid"></div>
+            </div>
+
+            <div id="v-overlay" class="modal hidden">
+                <div class="modal-content">
+                    <div class="video-holder"><video id="player" playsinline><source src="" type="video/mp4"></video></div>
+                    <div id="commentary" class="msg-box"></div>
+                    <button class="btn-primary" onclick="nextQ()">الموقف التالي ←</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="result">
+            <div class="card result-card">
+                <h2>تقرير الوعي السلوكي</h2>
+                <div class="chart-container"><canvas id="chart"></canvas></div>
+                <h3 id="rank"></h3>
+                <p id="rank-desc"></p>
+                <div class="reminder-box">
+                    <b>💡 تحدي اليوم من عبدالله ومحمد:</b>
+                    <p id="challenge-text"></p>
+                </div>
+                <button class="btn-gold" onclick="window.print()">طباعة الشهادة 🎓</button>
+                <button class="btn-outline" onclick="location.reload()">إعادة الاختبار</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="credits-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>فريق عمل بصمة أمل 🌟</h2>
+            <div class="team-list" style="text-align: right; line-height: 2;">
+                <p>💻 المبرمج المبدع: <b>عبدالله أحمد عبدالله</b></p>
+                <p>🎬 صانع المحتوى: <b>محمد عبدالباسط عبدالمجيد</b></p>
+                <p>🎨 التصميم الفني: <b>فريق بصمة أمل</b></p>
+            </div>
+            <button class="btn-outline" onclick="toggleCredits()">إغلاق</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
